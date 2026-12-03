@@ -449,6 +449,22 @@ export function WebFlow() {
   );
 }
 
+// お店や会社のWebサイト制作（概要のみ）の図。概要からデザインと実装まで、ほぼ同じ構成で業種ごとに作る
+export function SiteFlow() {
+  return (
+    <ThreeStepFlow
+      label="お店や会社から届いた概要をもとに、構成とデザインを作り、Vue で実装して、業種ごとにサイトを作る流れの図"
+      first={{ title: "届くもの", items: ["載せたい内容の概要"] }}
+      middle={{
+        title: "制作",
+        tools: "構成・デザイン → Vue 3 / TypeScript / PHP",
+        items: ["構成とデザイン", "実装（スマホ対応）", "お知らせ・お問い合わせ"],
+      }}
+      last={{ title: "作ったサイト", items: ["ジム", "建築関係の会社", "ほぼ同じ構成で業種ごとにデザイン"] }}
+    />
+  );
+}
+
 export function SeminarFlow() {
   return (
     <figure className="crm-flow" aria-label="管理画面で指定したおすすめの記事を、講演会の予約が終わった画面に表示する仕組みの図">
@@ -493,6 +509,7 @@ export function CaseVisual({ item, eager = false, zoomable = false }) {
   if (item.figure === "clm-flow") return <ClmFlow />;
   if (item.figure === "lp-flow") return <LpFlow />;
   if (item.figure === "web-flow") return <WebFlow />;
+  if (item.figure === "site-flow") return <SiteFlow />;
   if (item.video) return <OfficeVideo item={item} eager={eager} />;
   return <BrowserFrame image={item.image} eager={eager} zoomable={zoomable} />;
 }
