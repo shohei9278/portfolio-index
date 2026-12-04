@@ -749,7 +749,7 @@ export const cases = [
       decision: "汎用の管理ツールで扱いにくい、業務固有のルールをコードで持つ。",
       result: "形式の違う申請書から制作物の展開までを、デモで試せます。",
     },
-    role: "設計から実装まで",
+    role: "要件定義・PoC から実装まで",
     period: "実務版 2026年5月〜 / デモ 2026年11月",
     stack: ["React", "FastAPI", "Supabase", "Gmail API"],
     links: [["デモのコード", "https://github.com/shohei9278/portfolio-index/blob/main/src/demos/requestRules.js"]],
@@ -759,6 +759,7 @@ export const cases = [
     thinking: [
       "案件のボードやメールの取り込みだけなら、既存のサービスでもできます。この業務で難しいのは、申請書の形式の違いや表記ゆれ、差出人ごとのルールなど、業務固有の判断でした。",
       "そこで、申請書の読み取りから制作物の洗い出し、命名までをコードで持つようにしました。",
+      "実務版は、まず要件を整理して最小限の形で試作し、この進め方でいけるかを確かめてから、本実装で機能や対応するパターンを増やしていきました。",
     ],
     decisions: [
       {
@@ -830,7 +831,7 @@ export const cases = [
       decision: "文字の位置と書かれ方で判定し、人の修正を次の読み取りに活かす。",
       result: "形式の違う6種類のPDFと自分のPDFで、読み取りを試せます。",
     },
-    role: "設計から実装まで",
+    role: "要件定義・PoC から実装まで",
     period: "実務版 2026年2月〜 / デモ 2026年11月",
     stack: ["React", "FastAPI", "PyMuPDF", "Playwright", "PDF.js（デモ）"],
     links: [["デモのコード", "https://github.com/shohei9278/portfolio-index/blob/main/src/demos/pdfExtract.js"]],
@@ -840,6 +841,7 @@ export const cases = [
     thinking: [
       "案内PDFは会ごとにレイアウトが違い、ラベルがないもの、段組みのもの、文字の順番が崩れているものもあります。そこで、文字の位置と書かれ方を手がかりに項目を判定しました。",
       "判定できないものは無理に埋めず、人が確認できる形にしています。",
+      "実務版は、まず要件を整理して最小限の形で試作し、この進め方でいけるかを確かめてから、本実装で機能や読み取れるレイアウトのパターンを増やしていきました。",
     ],
     decisions: [
       {
@@ -912,7 +914,7 @@ export const cases = [
       decision: "作業中の画面の横で、シートの行と画面の内容を項目ごとに照合する。",
       result: "登録作業をする運用チームが、毎日のダブルチェックで使っています。",
     },
-    role: "設計から実装まで",
+    role: "要件定義・PoC から実装まで",
     period: "2025年10月〜",
     stack: ["Chrome拡張機能（Manifest V3）", "JavaScript", "Google Sheets", "サイドパネル"],
     links: [["デモのコード", "https://github.com/shohei9278/portfolio-index/blob/main/src/demos/checkRules.js"]],
@@ -920,6 +922,7 @@ export const cases = [
       "登録作業では、管理シートに書かれた内容を、文書管理システム、配信ツール、テストメールなど複数の場所に入力します。その内容がシートと一致しているかを、人がダブルチェックしていました。",
     ],
     thinking: [
+      "最初に、Chrome 拡張機能と Web アプリの2つの形で試作し、チェックする人にとっての使いやすさを比べて、拡張機能にしました。",
       "作業中の画面の横にサイドパネルを開き、シートの行と画面の内容を、その場で項目ごとに照合する形にしました。",
       "違う箇所は1か所ずつ示し、目で見落としやすいスペースの違いも記号で見えるようにしました。",
       "チェックの進み具合はIDごとに記録して、どの画面まで確かめたかが分かるようにしています。",
@@ -1081,7 +1084,7 @@ export const cases = [
       decision: "FAQで答えられない質問は、AIで回答を作りつつ未回答として管理者に回す。過去のデータを使う質問は、Dataverse から関係するものを探して LLM に渡す。音声は Azure OpenAI で文字にする。",
       result: "QAアプリ（2つ）、承認アプリ、音声入力アプリを、Power Platform で設計・実装しました。",
     },
-    role: "設計・実装",
+    role: "設計・実装（音声入力アプリは要件定義・PoC から）",
     stack: ["Power Apps", "Power Automate", "SharePoint Online", "Dataverse", "AI Builder（Prompt Builder）", "Microsoft Teams", "OpenAI API", "Azure OpenAI Service（Whisper）"],
     links: [],
     sections: [
@@ -1111,6 +1114,7 @@ export const cases = [
         title: "音声入力アプリ",
         paragraphs: [
           "Power Apps のマイクで録音した音声を Power Automate のフローに渡し、フローから Azure OpenAI Service の Whisper を呼び出して文字にします。",
+          "要件定義のあと、PoC で Whisper と Speech to Text の文字起こしを比べて、Whisper を使うことにしました。",
           "文字にした結果をアプリに返して入力欄に表示するので、手で打つ代わりに、話した内容をそのまま入力に使えます。",
         ],
       },
