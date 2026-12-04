@@ -387,7 +387,7 @@ export const cases = [
     tone: "ink",
     build: {
       kind: "ai",
-      label: "AIが実装・レビュー／自分は仕組みの設計と判断",
+      label: "コード: AI駆動・設計: 自分",
       detail:
         "コードはAIが書き、別の会社のAIがレビューして、問題がなければ自動でマージされます。自分は、AIが自走するための仕組み（品質の測り方・止める条件・任せる範囲）を設計し、方針と、安全の仕組みに触れる変更を判断しています。",
     },
@@ -589,7 +589,7 @@ export const cases = [
     tone: "blue",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "AIに任せる実験の AI Product Lab とは違い、コードは基本的に自分で書いています。",
     },
     image: {
@@ -667,7 +667,7 @@ export const cases = [
     tone: "green",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "AIに任せる実験の AI Product Lab とは違い、コードは基本的に自分で書いています。",
     },
     figure: "learning-loop",
@@ -729,7 +729,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     image: {
@@ -811,7 +811,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     image: {
@@ -903,7 +903,7 @@ export const cases = [
     },
     build: {
       kind: "mixed",
-      label: "AIと自分で実装",
+      label: "コード: 自分（一部AI）",
       detail: "コードの生成の一部にAIを使いました。設計、残りの実装、テスト、レビューは自分で行っています。",
     },
     title: "登録内容をダブルチェックするChrome拡張機能",
@@ -969,7 +969,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "crm-flow",
@@ -1018,7 +1018,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "clm-flow",
@@ -1072,7 +1072,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "power-flow",
@@ -1139,7 +1139,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "azure-flow",
@@ -1188,7 +1188,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "site-flow",
@@ -1229,7 +1229,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "seminar-flow",
@@ -1277,7 +1277,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "lp-flow",
@@ -1319,7 +1319,7 @@ export const cases = [
     tone: "sand",
     build: {
       kind: "hand",
-      label: "自分で実装",
+      label: "コード: 自分",
       detail: "コードは基本的に自分で書いています。",
     },
     figure: "web-flow",
