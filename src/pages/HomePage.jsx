@@ -80,11 +80,11 @@ export function HomePage() {
               作業者の話を聞いて業務を洗い出し、自動にできるところの提案から、Webツール・データ処理・AIの組み込みまで実装します。個人では、Claude・GPT・Gemini を社員にした会社を設計して動かしています。
             </p>
             <div className="hero__actions">
-              <a href="#work-title" className="button button--light">
-                実務を見る
+              <a href="#featured" className="button button--light">
+                AI Product Lab を見る
               </a>
-              <a href="#personal-title" className="hero__sub-link">
-                個人開発を見る →
+              <a href="#work-title" className="hero__sub-link">
+                実務を見る →
               </a>
             </div>
           </div>
@@ -121,7 +121,7 @@ export function HomePage() {
         </SectionHead>
       </section>
 
-      <section className="band tone-ink" aria-labelledby="featured-title">
+      <section className="band tone-ink" id="featured" aria-labelledby="featured-title">
         <div className="wrap featured">
           <Reveal className="featured__copy">
             <p className="featured__tag">
