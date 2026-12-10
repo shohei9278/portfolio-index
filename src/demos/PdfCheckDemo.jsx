@@ -127,7 +127,8 @@ export function PdfCheckDemo() {
         canvas.getContext("2d").drawImage(result.image, 0, 0);
         setDocument(result);
       })
-      .catch(() => {
+      .catch((loadError) => {
+        console.error("PDFの読み込みに失敗しました", loadError);
         if (!cancelled) setError("PDFを読み込めませんでした。別のファイルでお試しください。");
       });
     return () => {
