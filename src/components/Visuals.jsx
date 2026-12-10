@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PHASES } from "../data/cases.js";
 
 export function Reveal({ as: Tag = "div", className = "", children, ...props }) {
   const ref = useRef(null);
@@ -210,6 +211,21 @@ export function LearningLoop() {
 export function BuildBadge({ build }) {
   if (!build) return null;
   return <span className={`build-badge build-badge--${build.kind}`}>{build.label}</span>;
+}
+
+// 担当した工程。8つの工程をいつも同じ並びで出し、担当したところだけ色を付ける
+// （どの事例でも、業務の洗い出しから入っているかどうかを見比べられるように）
+export function PhaseStrip({ phases }) {
+  if (!phases?.length) return null;
+  return (
+    <ol className="phase-strip" aria-label={`担当した工程: ${phases.join("、")}`}>
+      {PHASES.map((phase) => (
+        <li key={phase} className={phases.includes(phase) ? "is-on" : undefined} aria-hidden="true">
+          {phase}
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 const CRM_DATA = ["取引先", "訪問記録", "承認済み資料", "メール送信履歴", "配信の同意", "アンケート", "イベント"];

@@ -1825,6 +1825,42 @@ button {
   padding-top: 48px;
 }
 
+/* 担当した工程の帯。8つの工程を同じ並びで出し、担当したところだけ塗る */
+.phase-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  list-style: none;
+}
+
+.phase-strip li {
+  padding: 1px 7px;
+  border: 1px dashed rgb(21 20 15 / 22%);
+  border-radius: 4px;
+  color: rgb(21 20 15 / 42%);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.phase-strip li.is-on {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.case-phases {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.case-phases__label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .case-meta {
   display: grid;
   grid-template-columns: 1.3fr 0.6fr 1.3fr;

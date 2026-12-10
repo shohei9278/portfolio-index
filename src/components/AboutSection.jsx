@@ -13,18 +13,18 @@ const CAREER = [
 const SKILLS = [
   {
     label: "フロントエンド",
-    items: ["React", "Vue.js", "TypeScript", "JavaScript", "jQuery", "SCSS"],
-    works: ["ai-job-dashboard", "double-check", "crm-tools", "medical-site", "pharma-lp"],
+    items: ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "jQuery", "SCSS"],
+    works: ["ai-job-dashboard", "techscope-ai", "double-check", "crm-tools", "medical-site", "pharma-lp"],
   },
   {
     label: "バックエンド（経験あり）",
-    items: ["Node.js", "NestJS", "Prisma", "SQL", "PHP", "WordPress"],
-    works: ["ai-job-dashboard", "techscope-ai", "medical-site", "web-design-2017"],
+    items: ["Node.js", "NestJS", "FastAPI", "Prisma", "SQL", "PHP", "WordPress"],
+    works: ["ai-job-dashboard", "techscope-ai", "case-management", "pdf-check", "medical-site", "web-design-2017"],
   },
   {
     label: "データ・AI",
     items: ["Python", "pandas", "Azure OpenAI Service", "LLM"],
-    works: ["azure-migration", "ai-product-lab"],
+    works: ["azure-migration", "pdf-check", "ai-product-lab"],
   },
   {
     label: "CRM",

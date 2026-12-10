@@ -15,6 +15,9 @@ export const profile = {
   github: "https://github.com/shohei9278",
 };
 
+// 事例の「担当した工程」に並べる順番。業務の洗い出し（業務分析）から運用まで
+export const PHASES = ["業務分析", "提案", "要件定義", "PoC", "設計", "実装", "テスト", "運用"];
+
 const LAB = "https://ai-lab-dashboard-production-fc9e.up.railway.app";
 export const labLinks = { showcase: `${LAB}/showcase`, dashboard: `${LAB}/`, diary: `${LAB}/diary`, lab: `${LAB}/lab` };
 const LAB_REPO = "https://github.com/shohei9278/ai-lab-dashboard";
@@ -750,6 +753,7 @@ export const cases = [
       result: "形式の違う申請書から制作物の展開までを、デモで試せます。",
     },
     role: "業務の洗い出し・提案から実装まで",
+    phases: ["業務分析", "提案", "要件定義", "PoC", "設計", "実装"],
     period: "実務版 2026年5月〜 / デモ 2026年11月",
     stack: ["React", "FastAPI", "Supabase", "Gmail API"],
     links: [["デモのコード", "https://github.com/shohei9278/portfolio-index/blob/main/src/demos/requestRules.js"]],
@@ -834,6 +838,7 @@ export const cases = [
       result: "実務では1件あたり約10分の作業が2〜3分になり、3人で担当していた作業を基本1人で回せるようになりました。",
     },
     role: "提案・要件定義から実装まで",
+    phases: ["提案", "要件定義", "PoC", "設計", "実装"],
     period: "実務版 2026年2月〜 / デモ 2026年11月",
     stack: ["React", "FastAPI", "PyMuPDF", "Playwright", "PDF.js（デモ）"],
     links: [["デモのコード", "https://github.com/shohei9278/portfolio-index/blob/main/src/demos/pdfExtract.js"]],
@@ -937,6 +942,7 @@ export const cases = [
       result: "登録作業をする運用チームが、毎日のダブルチェックで使っています。",
     },
     role: "業務の洗い出し・提案から実装まで",
+    phases: ["業務分析", "提案", "PoC", "設計", "実装", "テスト"],
     period: "2025年10月〜",
     stack: ["Chrome拡張機能（Manifest V3）", "JavaScript", "Google Sheets", "サイドパネル"],
     links: [["デモのコード", "https://github.com/shohei9278/portfolio-index/blob/main/src/demos/checkRules.js"]],
@@ -1014,6 +1020,7 @@ export const cases = [
       result: "管理シートの状況を「登録待ち」にするだけで、登録から結果の通知までが自動で進むようになりました。",
     },
     role: "構成の提案・設計・実装・運用",
+    phases: ["提案", "設計", "実装", "テスト", "運用"],
     period: "2026年11月〜",
     stack: ["Node.js", "Puppeteer", "Google Sheets API", "Webhook での通知", "launchd"],
     links: [],
@@ -1073,6 +1080,7 @@ export const cases = [
       result: "チームの一員として、機能の追加と定期的な運用更新を続けています。",
     },
     role: "チームでの開発・運用（主に実装。一部で設計とレビュー）",
+    phases: ["設計", "実装", "運用"],
     period: "2018年〜現在",
     stack: ["Vue 3", "TypeScript", "Pinia", "React", "Redux-Saga", "Veeva CRM", "Salesforce", "IndexedDB"],
     links: [],
@@ -1123,6 +1131,7 @@ export const cases = [
       result: "自分で作った仕組みを手順書にまとめ、チームの制作でも使えるようにしました。",
     },
     role: "設計・実装・運用（一人で作り、チームに展開）",
+    phases: ["設計", "実装", "運用"],
     period: "2018年2月〜2021年5月",
     stack: ["Google Apps Script", "Python", "HTML / CSS / JavaScript", "Google スプレッドシート", "Veeva CRM（CLM）", "Veeva Vault"],
     links: [],
@@ -1184,6 +1193,7 @@ export const cases = [
       result: "QAアプリ（2つ）、承認アプリ、音声入力アプリを、Power Platform で設計・実装しました。",
     },
     role: "設計・実装（音声入力アプリは要件定義・PoC から）",
+    phases: ["要件定義", "PoC", "設計", "実装"],
     stack: ["Power Apps", "Power Automate", "SharePoint Online", "Dataverse", "AI Builder（Prompt Builder）", "Microsoft Teams", "OpenAI API", "Azure OpenAI Service（Whisper）"],
     links: [],
     sections: [
@@ -1251,6 +1261,7 @@ export const cases = [
       result: "約50本のスクリプトを、Azure Functions と Blob Storage で動く形に書き直しました。",
     },
     role: "実装",
+    phases: ["実装"],
     period: "2024年7月〜（約1年）",
     stack: ["Python", "Azure Functions", "Blob Storage", "Azure OpenAI Service", "Power BI", "Excel / CSV"],
     links: [],
