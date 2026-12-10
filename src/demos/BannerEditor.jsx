@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { track } from "../analytics.js";
 
 const TIME_RANGE = /(\d{1,2}:\d{2})\s*[-–—〜~～]\s*(\d{1,2}:\d{2})/;
@@ -40,11 +40,16 @@ export function jobFromValues(values) {
   };
 }
 
-function wrapText(context, text, maxWidth) {
+let measureContext = null;
+
+// イベント名を、バナーの幅で行に分ける（行ごとに文字サイズを変えられるようにするため）
+function titleLines(job) {
+  measureContext ??= window.document.createElement("canvas").getContext("2d");
+  measureContext.font = `700 ${job.baseSize}px ${FONT}`;
   const lines = [];
   let line = "";
-  for (const character of text) {
-    if (context.measureText(line + character).width > maxWidth && line) {
+  for (const character of job.title) {
+    if (measureContext.measureText(line + character).width > WIDTH - 120 && line) {
       lines.push(line);
       line = character;
     } else {
@@ -52,7 +57,7 @@ function wrapText(context, text, maxWidth) {
     }
   }
   if (line) lines.push(line);
-  return lines;
+  return lines.slice(0, 3);
 }
 
 function person(name, honorific, affiliation) {
@@ -60,75 +65,123 @@ function person(name, honorific, affiliation) {
   return `${name} ${honorific}${affiliation ? `（${affiliation}）` : ""}`;
 }
 
-// 決まったレイアウトに流し込む。収まらなければ false を返す
-function drawBanner(canvas, job, palette) {
-  const context = canvas.getContext("2d");
-  context.fillStyle = palette.paper;
-  context.fillRect(0, 0, WIDTH, HEIGHT);
+const line = { whiteSpace: "nowrap", lineHeight: 1.25 };
 
+// 決まったレイアウトを HTML と CSS で組む。data-paint の付いた要素が、画像に描き写す対象
+function Banner({ job, palette, bannerRef }) {
   const sizeOfLine = (index) =>
-    job.titleSizes.find((item) => Number(item.line) === index + 1)?.size || job.baseSize;
-
-  context.font = `700 ${job.baseSize}px ${FONT}`;
-  const titleLines = wrapText(context, job.title, WIDTH - 120).slice(0, 3);
-  let y = 64;
-  const titleHeight = titleLines.reduce((sum, _, index) => sum + Number(sizeOfLine(index)) * 1.25, 0);
-  const bandHeight = 64 + 34 + titleHeight + (job.timeOnNewLine ? 84 : 46) + 28;
-
-  context.fillStyle = palette.band;
-  context.fillRect(0, 0, WIDTH, bandHeight);
-
-  context.fillStyle = palette.accent;
-  context.font = `700 28px ${FONT}`;
-  context.fillText(job.format, 60, y);
-  y += 34;
-
-  context.fillStyle = "#ffffff";
-  titleLines.forEach((line, index) => {
-    const size = Number(sizeOfLine(index));
-    context.font = `700 ${size}px ${FONT}`;
-    y += size * 1.25;
-    context.fillText(line, 60, y - size * 0.25);
-  });
-
-  context.font = `500 30px ${FONT}`;
-  y += 40;
-  if (job.timeOnNewLine) {
-    context.fillText(job.date, 60, y);
-    y += 38;
-    context.fillText(job.time, 60, y);
-  } else {
-    context.fillText(`${job.date} ${job.time}`.trim(), 60, y);
-  }
-
-  y = bandHeight + 44;
+    Number(job.titleSizes.find((item) => Number(item.line) === index + 1)?.size || job.baseSize);
   const chairLine = person(job.chair.name, job.chair.honorific, job.chair.affiliation);
-  if (chairLine) {
-    context.fillStyle = "#3b4452";
-    context.font = `600 24px ${FONT}`;
-    context.fillText(`${job.chair.role}：${chairLine}`, 60, y);
-    y += 40;
-  }
-  if (job.note) {
-    context.fillStyle = "#5b6472";
-    context.font = `500 ${job.noteSize}px ${FONT}`;
-    context.fillText(job.note, 60, y);
-    y += Number(job.noteSize) + 20;
-  }
+  const text = (style, value) =>
+    value ? (
+      <div data-paint="text" style={{ ...line, ...style }}>
+        {value}
+      </div>
+    ) : null;
 
-  for (const talk of job.talks) {
-    context.fillStyle = palette.band;
-    context.font = `700 22px ${FONT}`;
-    context.fillText(talk.time, 60, y + 4);
-    context.font = `700 28px ${FONT}`;
-    context.fillText(talk.title, 230, y + 4);
-    context.fillStyle = "#3b4452";
-    context.font = `500 22px ${FONT}`;
-    context.fillText(person(talk.name, "先生", talk.affiliation), 230, y + 38);
-    y += 74;
-  }
+  return (
+    <div
+      ref={bannerRef}
+      style={{
+        width: WIDTH,
+        height: HEIGHT,
+        overflow: "hidden",
+        background: palette.paper,
+        fontFamily: FONT,
+        color: "#3b4452",
+        textAlign: "left",
+      }}
+    >
+      <div data-paint="fill" style={{ background: palette.band, padding: "30px 60px 30px" }}>
+        {text({ color: palette.accent, fontSize: 28, fontWeight: 700, marginBottom: 6 }, job.format)}
+        {titleLines(job).map((value, index) => (
+          <div key={index} data-paint="text" style={{ ...line, color: "#ffffff", fontSize: sizeOfLine(index), fontWeight: 700 }}>
+            {value}
+          </div>
+        ))}
+        <div style={{ marginTop: 14 }}>
+          {job.timeOnNewLine ? (
+            <>
+              {text({ color: "#ffffff", fontSize: 30, fontWeight: 500 }, job.date)}
+              {text({ color: "#ffffff", fontSize: 30, fontWeight: 500 }, job.time)}
+            </>
+          ) : (
+            text({ color: "#ffffff", fontSize: 30, fontWeight: 500 }, `${job.date} ${job.time}`.trim())
+          )}
+        </div>
+      </div>
+      <div style={{ padding: "26px 60px 0" }}>
+        {chairLine ? text({ fontSize: 24, fontWeight: 600, marginBottom: 12 }, `${job.chair.role}：${chairLine}`) : null}
+        {text({ color: "#5b6472", fontSize: Number(job.noteSize), fontWeight: 500, marginBottom: 12 }, job.note)}
+        {job.talks.map((talk, index) => (
+          <div key={index} style={{ display: "flex", gap: 24, marginTop: 10 }}>
+            <div style={{ width: 146, flex: "none", paddingTop: 4 }}>
+              {text({ color: palette.band, fontSize: 22, fontWeight: 700 }, talk.time)}
+            </div>
+            <div>
+              {text({ color: palette.band, fontSize: 28, fontWeight: 700 }, talk.title)}
+              {text({ fontSize: 22, fontWeight: 500 }, person(talk.name, "先生", talk.affiliation))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-  return y - 30 <= HEIGHT;
+// 画面に組んだバナーの位置と文字の設定を読み取り、同じ配置で画像に描き写す
+function paintBanner(root) {
+  const canvas = window.document.createElement("canvas");
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+  const context = canvas.getContext("2d");
+  const origin = root.getBoundingClientRect();
+  const scale = origin.width / WIDTH;
+  const boxOf = (element) => {
+    const rect = element.getBoundingClientRect();
+    return {
+      x: (rect.left - origin.left) / scale,
+      y: (rect.top - origin.top) / scale,
+      width: rect.width / scale,
+      height: rect.height / scale,
+    };
+  };
+
+  context.fillStyle = getComputedStyle(root).backgroundColor;
+  context.fillRect(0, 0, WIDTH, HEIGHT);
+  context.textBaseline = "middle";
+  for (const element of root.querySelectorAll("[data-paint]")) {
+    const style = getComputedStyle(element);
+    const box = boxOf(element);
+    if (element.dataset.paint === "fill") {
+      context.fillStyle = style.backgroundColor;
+      context.fillRect(box.x, box.y, box.width, box.height);
+    } else {
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      context.fillStyle = style.color;
+      context.fillText(element.textContent, box.x, box.y + box.height / 2);
+    }
+  }
+  return canvas;
+}
+
+// 1200×675 のバナーを、枠の幅に合わせて縮小して見せる
+function BannerFrame({ children }) {
+  const frameRef = useRef(null);
+  const [scale, setScale] = useState(0.5);
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / WIDTH));
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="banner-frame" ref={frameRef} style={{ height: HEIGHT * scale }}>
+      <div style={{ width: WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}>{children}</div>
+    </div>
+  );
 }
 
 function Field({ label, error, children }) {
@@ -142,7 +195,7 @@ function Field({ label, error, children }) {
 }
 
 export function BannerEditor({ initialJob }) {
-  const canvasRef = useRef(null);
+  const bannerRef = useRef(null);
   const [job, setJob] = useState(initialJob);
   const [rendered, setRendered] = useState(initialJob);
   const [autoRender, setAutoRender] = useState(true);
@@ -156,8 +209,8 @@ export function BannerEditor({ initialJob }) {
     return () => window.clearTimeout(timer);
   }, [job, autoRender]);
 
-  useEffect(() => {
-    setFits(drawBanner(canvasRef.current, rendered, palette));
+  useLayoutEffect(() => {
+    setFits(bannerRef.current.scrollHeight <= HEIGHT);
   }, [rendered, palette]);
 
   const errors = {
@@ -195,7 +248,7 @@ export function BannerEditor({ initialJob }) {
   function download() {
     track("Portfolio Action", { action: "pdf_demo_download" });
     const link = window.document.createElement("a");
-    link.href = canvasRef.current.toDataURL("image/png");
+    link.href = paintBanner(bannerRef.current).toDataURL("image/png");
     link.download = "banner.png";
     link.click();
   }
@@ -395,13 +448,9 @@ export function BannerEditor({ initialJob }) {
             </button>
           ) : null}
         </div>
-        <canvas
-          ref={canvasRef}
-          className="banner-canvas"
-          width={WIDTH}
-          height={HEIGHT}
-          aria-label="編集内容で作った定型バナーのプレビュー"
-        />
+        <BannerFrame>
+          <Banner job={rendered} palette={palette} bannerRef={bannerRef} />
+        </BannerFrame>
         {!fits ? <p className="editor-warning">講演の数や文字の大きさが多く、バナーに収まっていません。</p> : null}
         <div className="demo-toolbar">
           <div className="demo-switch" role="group" aria-label="配色">
@@ -421,7 +470,9 @@ export function BannerEditor({ initialJob }) {
             PNGで保存
           </button>
         </div>
-        <p className="demo-panel__hint">デザインは固定で、変えられるのは配色だけです。必須の項目がそろうと保存できます。</p>
+        <p className="demo-panel__hint">
+          バナーは HTML と CSS で組んでいて、保存するときに同じ配置で画像にします。デザインは固定で、変えられるのは配色だけです。必須の項目がそろうと保存できます。
+        </p>
       </div>
     </div>
   );
