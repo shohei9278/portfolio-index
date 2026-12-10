@@ -44,7 +44,8 @@ export const SCREENS = [
     idSource: "イベントID",
     fields: [
       { key: "id", label: "イベントID", value: "EV-0412" },
-      { key: "title", label: "イベント名", value: "第12回 サンプル技術セミナー" },
+      // 見た目は同じだが、ゼロ幅スペースが紛れ込んでいる
+      { key: "title", label: "イベント名", value: "第12回 サンプル技術\u200bセミナー" },
       { key: "datetime", label: "日時", value: "2026/12/04 19:30-20:00" },
       { key: "url", label: "公開URL", value: "https://example.com/events/0412" },
     ],
