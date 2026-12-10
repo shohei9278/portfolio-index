@@ -17,10 +17,14 @@ function cloneScreens() {
   }));
 }
 
-// スペースの違いは見落としやすいので、記号にして見せる
+// スペースや見えない文字は見落としやすいので、記号にして見せる
+const INVISIBLE = /[\u200b-\u200f\u2060\ufeff\u00ad]/;
 function showSpace(character) {
   if (character === " ") return "␣";
   if (character === "　") return "□";
+  if (character === "\u00a0") return "⍽";
+  if (character === "\t") return "→";
+  if (INVISIBLE.test(character)) return "◇";
   return character;
 }
 
@@ -236,7 +240,9 @@ export function DoubleCheckDemo() {
                 );
               })}
             </div>
-            <p className="demo-panel__hint">␣ は半角スペース、□ は全角スペースです。</p>
+            <p className="demo-panel__hint">
+              ␣ は半角スペース、□ は全角スペース、⍽ は改行しないスペース、→ はタブ、◇ はゼロ幅スペースなどの見えない文字です。
+            </p>
           </>
         ) : (
           <p className="demo-panel__hint">

@@ -3,11 +3,11 @@ import { Link } from "../router.jsx";
 import { ExternalLink } from "./ExternalLink.jsx";
 import { Reveal } from "./Visuals.jsx";
 
-// 経歴と技術は、職務経歴書（2026年9月7日時点）の内容に合わせている
+// 経歴と技術は、職務経歴書（2026年12月10日時点）の内容に合わせている
 const CAREER = [
   ["2017", "Web制作", "Webサイトのデザインとコーディング"],
   ["2018", "製薬業界向けのCRM", "Veeva CRM / Salesforce のコンテンツ制作と運用、その自動化"],
-  ["2021", "フリーランス", "フロントエンドを中心とした開発、データ処理、AI活用、業務の自動化"],
+  ["2021", "フリーランス", "業務ツールの開発（業務の洗い出し・提案から実装まで）、データ処理、AI活用"],
 ];
 
 const SKILLS = [
@@ -33,8 +33,8 @@ const SKILLS = [
   },
   {
     label: "業務の自動化",
-    items: ["Power Apps", "Power Automate", "Google Apps Script", "Chrome拡張機能"],
-    works: ["power-apps", "double-check", "case-management", "clm-automation"],
+    items: ["Power Apps", "Power Automate", "Google Apps Script", "Chrome拡張機能", "Puppeteer"],
+    works: ["power-apps", "double-check", "case-management", "auto-register", "clm-automation"],
   },
   {
     label: "デザイン",
@@ -66,7 +66,7 @@ export function AboutSection() {
         </p>
         <h2 id="about-title">
           {profile.name}
-          <small>Webエンジニア（業務の自動化・AI）</small>
+          <small>Webエンジニア（ヒアリングから実装まで）</small>
         </h2>
       </Reveal>
 
@@ -77,8 +77,8 @@ export function AboutSection() {
             Salesforce）のコンテンツ制作と運用、その自動化に携わってきました。
           </p>
           <p>
-            2021年からはフリーランスとして、フロントエンドを中心とした開発（API の実装も含む）、Python でのデータ処理、LLM
-            を使った仕組みづくり、Power Platform での業務改善を手がけています。「仕組みで効率化する」ことを軸にしています。
+            2021年からはフリーランスとして、業務ツールの開発を手がけています。何を作るかが決まる前の段階から入り、作業者の話を聞いて業務を洗い出し、自動にできるところを提案します。そのうえで要件を決め、小さく試作して進め方を確かめてから、本実装と運用まで担当します。フロントエンドを中心に、API や Python
+            のデータ処理、Azure への移行など、バックエンド側の実装もしています。
           </p>
           <div className="about__links">
             <a href="#contact">連絡先</a>

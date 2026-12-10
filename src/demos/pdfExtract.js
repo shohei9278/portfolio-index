@@ -74,9 +74,11 @@ function rawTextOf(items) {
 }
 
 export async function loadPdf(source) {
-  const pdfjs = await import("pdfjs-dist");
+  // 通常版は新しいブラウザの機能を前提にしていて、少し古い Safari では読み込めない。
+  // 古いブラウザ向けの補いが入った legacy 版を使う
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-    "pdfjs-dist/build/pdf.worker.min.mjs",
+    "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
     import.meta.url,
   ).toString();
 

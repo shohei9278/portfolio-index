@@ -13,8 +13,9 @@
 | AI Job Dashboard | `/work/ai-job-dashboard` |
 | TechScope AI | `/work/techscope-ai` |
 | 申請書から制作物を展開する案件管理 | `/work/case-management`（デモ: `/demo/case-management`） |
-| 形式の違うPDFの読み取りと照合 | `/work/pdf-check`（デモ: `/demo/pdf-check`） |
+| 案内PDFから定型バナーを作るツール | `/work/pdf-check`（デモ: `/demo/pdf-check`） |
 | 登録内容をダブルチェックするChrome拡張機能 | `/work/double-check`（デモ: `/demo/double-check`） |
+| 複数のシステムへ自動で登録するツール | `/work/auto-register`（概要のみ） |
 | Veeva CRM 上の業務ツール開発 | `/work/crm-tools`（概要のみ） |
 | Power Apps の業務アプリ開発 | `/work/power-apps`（概要のみ） |
 | Python の処理を Azure 環境へ移行 | `/work/azure-migration`（概要のみ） |
@@ -30,7 +31,7 @@
 - AI Job Dashboard の `notice` は、毎日の収集が再開したら消してください。TechScope AI の `notice` は、データベースを再開したら消してください。
 - `public/works/` の画像は、2026年11月10日に撮影した実際の画面です。
 
-- プロフィールと「使える技術」は `src/components/AboutSection.jsx` にあります。職務経歴書（2026年9月7日時点）の内容に合わせています。
+- プロフィールと「使える技術」は `src/components/AboutSection.jsx` にあります。職務経歴書（2026年12月10日時点）の内容に合わせています。
 - 共有用の画像は `public/og.png`、タブのアイコンは `public/favicon.svg` です。
 
 ## 公開用の配慮

@@ -127,7 +127,8 @@ export function PdfCheckDemo() {
         canvas.getContext("2d").drawImage(result.image, 0, 0);
         setDocument(result);
       })
-      .catch(() => {
+      .catch((loadError) => {
+        console.error("PDFの読み込みに失敗しました", loadError);
         if (!cancelled) setError("PDFを読み込めませんでした。別のファイルでお試しください。");
       });
     return () => {
@@ -144,6 +145,14 @@ export function PdfCheckDemo() {
     () => Object.fromEntries(rows.map((row) => [row.id, edits[row.id] ?? row.value])),
     [rows, edits],
   );
+
+  // PDFを読み込んだら、読み取った内容でバナーまで作っておく
+  useEffect(() => {
+    if (!document) return;
+    setEditorJob(jobFromValues(values));
+    setEditorKey((key) => key + 1);
+    // 読み込んだときだけ作る。直した内容は「バナーに反映する」で入れる
+  }, [document]);
 
   const pendingRows = rows.filter((row) => row.pending && !row.value);
   const noText = document && document.blocks.length === 0;
@@ -214,7 +223,7 @@ export function PdfCheckDemo() {
 
       <div className="demo-toolbar">
         <p className="demo-panel__hint">
-          形式が違っても、同じ項目に整理されます。判定できないものは無理に埋めません。
+          形式が違っても同じ項目に整理し、シートと照合して、最後に定型バナーの画像にします。判定できないものは無理に埋めません。
         </p>
         <p className="demo-counter">学習済みの判断: {Object.keys(learned).length}件</p>
       </div>
@@ -261,7 +270,7 @@ export function PdfCheckDemo() {
               : "内容は自由に直せます。"}
           </p>
           <button type="button" className="demo-button demo-button--primary" onClick={openEditor} disabled={!document}>
-            この内容で編集画面を開く
+            直した内容をバナーに反映する
           </button>
           <div className="field-list">
             {rows.map((row) => (
@@ -293,19 +302,6 @@ export function PdfCheckDemo() {
         </section>
       </div>
 
-      <section className="demo-panel" aria-labelledby="pdf-step-editor" ref={editorRef}>
-        <h2 id="pdf-step-editor">
-          <span>5</span>定型バナーの編集画面
-        </h2>
-        {editorJob ? (
-          <BannerEditor initialJob={editorJob} key={editorKey} />
-        ) : (
-          <p className="demo-panel__hint">
-            「この内容で編集画面を開く」を押すと、読み取った内容が入った編集画面がここに開きます。
-          </p>
-        )}
-      </section>
-
       <div className="pdf-demo__bottom">
         <section className="demo-panel" aria-labelledby="pdf-step-4">
           <h2 id="pdf-step-4">
@@ -331,6 +327,19 @@ export function PdfCheckDemo() {
           </div>
         </section>
       </div>
+
+      <section className="demo-panel" aria-labelledby="pdf-step-editor" ref={editorRef}>
+        <h2 id="pdf-step-editor">
+          <span>5</span>定型バナーを作る
+        </h2>
+        {editorJob ? (
+          <BannerEditor initialJob={editorJob} key={editorKey} />
+        ) : (
+          <p className="demo-panel__hint">
+            PDFを読み込むと、読み取った内容でバナーがここにできます。
+          </p>
+        )}
+      </section>
     </div>
   );
 }
