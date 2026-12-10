@@ -465,6 +465,21 @@ export function SiteFlow() {
   );
 }
 
+export function RegisterFlow() {
+  return (
+    <ThreeStepFlow
+      label="管理シートで登録を待っている行を、見張りのツールが見つけて3つのシステムへ順に登録し、結果をシートとチャットに返す仕組みの図"
+      first={{ title: "管理シート", items: ["状況が「登録待ち」の行"] }}
+      middle={{
+        title: "見張りのツール",
+        tools: "Node.js / Puppeteer",
+        items: ["3つのシステムへ順に登録", "二重登録を防ぐ", "失敗したら後片付け"],
+      }}
+      last={{ title: "結果", items: ["シートの状況を更新", "チャットに通知"] }}
+    />
+  );
+}
+
 export function SeminarFlow() {
   return (
     <figure className="crm-flow" aria-label="管理画面で指定したおすすめの記事を、講演会の予約が終わった画面に表示する仕組みの図">
@@ -510,6 +525,7 @@ export function CaseVisual({ item, eager = false, zoomable = false }) {
   if (item.figure === "lp-flow") return <LpFlow />;
   if (item.figure === "web-flow") return <WebFlow />;
   if (item.figure === "site-flow") return <SiteFlow />;
+  if (item.figure === "register-flow") return <RegisterFlow />;
   if (item.video) return <OfficeVideo item={item} eager={eager} />;
   return <BrowserFrame image={item.image} eager={eager} zoomable={zoomable} />;
 }

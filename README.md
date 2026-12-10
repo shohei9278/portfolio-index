@@ -15,6 +15,7 @@
 | 申請書から制作物を展開する案件管理 | `/work/case-management`（デモ: `/demo/case-management`） |
 | 案内PDFから定型バナーを作るツール | `/work/pdf-check`（デモ: `/demo/pdf-check`） |
 | 登録内容をダブルチェックするChrome拡張機能 | `/work/double-check`（デモ: `/demo/double-check`） |
+| 複数のシステムへ自動で登録するツール | `/work/auto-register`（概要のみ） |
 | Veeva CRM 上の業務ツール開発 | `/work/crm-tools`（概要のみ） |
 | Power Apps の業務アプリ開発 | `/work/power-apps`（概要のみ） |
 | Python の処理を Azure 環境へ移行 | `/work/azure-migration`（概要のみ） |
