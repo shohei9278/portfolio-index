@@ -3,7 +3,7 @@ import { ExternalLink } from "../components/ExternalLink.jsx";
 import { LabShowcase } from "../components/LabOffice.jsx";
 import { useLabNumbers } from "../data/labNumbers.js";
 import { LabAutonomy, LabCycle, LabFlow, LabHandoffs, LabPractices, LabQuality, LabRoutines, LabStats } from "../components/LabPanels.jsx";
-import { BrowserFrame, BuildBadge, CaseVisual, Reveal } from "../components/Visuals.jsx";
+import { BrowserFrame, BuildBadge, CaseVisual, PhaseStrip, Reveal } from "../components/Visuals.jsx";
 import { CATEGORY_LABELS, cases } from "../data/cases.js";
 import { Link } from "../router.jsx";
 
@@ -208,6 +208,12 @@ export function CasePage({ item }) {
                 <BuildBadge build={item.build} />
                 <p>{item.build.detail}</p>
               </div>
+            </div>
+          ) : null}
+          {item.phases ? (
+            <div className="case-phases">
+              <p className="case-phases__label">担当した工程（色の付いたところ）</p>
+              <PhaseStrip phases={item.phases} />
             </div>
           ) : null}
           <dl className="case-meta">

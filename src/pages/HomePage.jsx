@@ -5,7 +5,7 @@ import { ExternalLink } from "../components/ExternalLink.jsx";
 import { LabShowcase } from "../components/LabOffice.jsx";
 import { LabStats } from "../components/LabPanels.jsx";
 import { useLabNumbers } from "../data/labNumbers.js";
-import { BuildBadge, CaseVisual, OfficeVideo, Reveal } from "../components/Visuals.jsx";
+import { BuildBadge, CaseVisual, OfficeVideo, PhaseStrip, Reveal } from "../components/Visuals.jsx";
 import { cases, featuredCase, labLinks, personalCases, profile, workCases } from "../data/cases.js";
 import { Link } from "../router.jsx";
 
@@ -67,25 +67,24 @@ export function HomePage() {
               {profile.nameEn}
               <span>
                 {" / "}
-                <span className="nowrap">Webエンジニア（業務の自動化・AI）</span>
+                <span className="nowrap">Webエンジニア（ヒアリングから実装まで）</span>
               </span>
             </p>
             <h1>
-              <span className="nowrap">AIに書かせて、</span>
-              <span className="nowrap">AIに直させる。</span>
+              <span className="nowrap">業務の洗い出しから、</span>
               <br />
-              <span className="nowrap">仕組みと判断は、</span>
-              <span className="nowrap">私がつくる。</span>
+              <span className="nowrap">実装・運用まで</span>
+              <span className="nowrap">やり切る。</span>
             </h1>
             <p className="hero__lead">
-              Claude・GPT・Gemini を社員にした会社を、自分で設計して動かしています。業務のルールを整理して、Webツール・データ処理・AIの自動化まで実装します。
+              作業者の話を聞いて業務を洗い出し、自動にできるところの提案から、Webツール・データ処理・AIの組み込みまで実装します。個人では、Claude・GPT・Gemini を社員にした会社を設計して動かしています。
             </p>
             <div className="hero__actions">
-              <a href="#personal-title" className="button button--light">
-                作品を見る
+              <a href="#featured" className="button button--light">
+                AI Product Lab を見る
               </a>
               <a href="#work-title" className="hero__sub-link">
-                実務のデモを試す →
+                実務を見る →
               </a>
             </div>
           </div>
@@ -122,13 +121,20 @@ export function HomePage() {
         </SectionHead>
       </section>
 
-      <section className="band tone-ink" aria-labelledby="featured-title">
+      <section className="band tone-ink" id="featured" aria-labelledby="featured-title">
         <div className="wrap featured">
           <Reveal className="featured__copy">
             <p className="featured__tag">
               <span>{caseNumber(featuredCase)}</span>いちばん見てほしいもの
             </p>
             <h3 id="featured-title">{featuredCase.title}</h3>
+            <p className="featured__motto">
+              <span className="nowrap">AIに書かせて、</span>
+              <span className="nowrap">AIに直させる。</span>
+              <br />
+              <span className="nowrap">仕組みと判断は、</span>
+              <span className="nowrap">私がつくる。</span>
+            </p>
             <p className="featured__build">
               <BuildBadge build={featuredCase.build} />
             </p>
@@ -195,6 +201,7 @@ export function HomePage() {
           <SectionHead english="./at-work" title="実務" id="work-title">
             仕事で作ったツールは、そのままでは公開できません。ここでは実務で作ったツールの仕組みを、
             架空のデータで動く公開用のデモとして作り直しています。内容を載せられない仕事は、概要だけを紹介します。
+            工程の帯は、色の付いたところが担当した工程です。
           </SectionHead>
 
           {workCases.filter((item) => item.demo).map((item) => (
@@ -210,6 +217,7 @@ export function HomePage() {
                     <BuildBadge build={item.build} />
                   </p>
                   <h3>{item.title}</h3>
+                  <PhaseStrip phases={item.phases} />
                   <Summary summary={item.summary} />
                   <span className="more">考えたことを読む</span>
                 </div>
@@ -233,6 +241,7 @@ export function HomePage() {
                         <BuildBadge build={item.build} />
                       </p>
                       <h4>{item.title}</h4>
+                      <PhaseStrip phases={item.phases} />
                       <p className="compact-card__text">{typeof item.summary.result === "function" ? <LiveText make={item.summary.result} /> : item.summary.result}</p>
                       <ul className="compact-card__stack">
                         {item.stack.slice(0, 5).map((tech) => (
