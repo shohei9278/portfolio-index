@@ -71,21 +71,20 @@ export function HomePage() {
               </span>
             </p>
             <h1>
-              <span className="nowrap">AIに書かせて、</span>
-              <span className="nowrap">AIに直させる。</span>
+              <span className="nowrap">業務の洗い出しから、</span>
               <br />
-              <span className="nowrap">仕組みと判断は、</span>
-              <span className="nowrap">私がつくる。</span>
+              <span className="nowrap">実装・運用まで</span>
+              <span className="nowrap">やり切る。</span>
             </h1>
             <p className="hero__lead">
-              Claude・GPT・Gemini を社員にした会社を、自分で設計して動かしています。仕事では、作業者の話を聞いて業務を洗い出し、自動にできるところの提案から、Webツール・データ処理・AIの組み込みまで実装します。
+              作業者の話を聞いて業務を洗い出し、自動にできるところの提案から、Webツール・データ処理・AIの組み込みまで実装します。個人では、Claude・GPT・Gemini を社員にした会社を設計して動かしています。
             </p>
             <div className="hero__actions">
-              <a href="#personal-title" className="button button--light">
-                作品を見る
+              <a href="#work-title" className="button button--light">
+                実務を見る
               </a>
-              <a href="#work-title" className="hero__sub-link">
-                実務のデモを試す →
+              <a href="#personal-title" className="hero__sub-link">
+                個人開発を見る →
               </a>
             </div>
           </div>
@@ -129,6 +128,13 @@ export function HomePage() {
               <span>{caseNumber(featuredCase)}</span>いちばん見てほしいもの
             </p>
             <h3 id="featured-title">{featuredCase.title}</h3>
+            <p className="featured__motto">
+              <span className="nowrap">AIに書かせて、</span>
+              <span className="nowrap">AIに直させる。</span>
+              <br />
+              <span className="nowrap">仕組みと判断は、</span>
+              <span className="nowrap">私がつくる。</span>
+            </p>
             <p className="featured__build">
               <BuildBadge build={featuredCase.build} />
             </p>

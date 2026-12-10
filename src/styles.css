@@ -972,6 +972,14 @@ button {
   opacity: 0.86;
 }
 
+.featured__copy > .featured__motto {
+  margin-top: 16px;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+  opacity: 1;
+}
+
 .featured .button {
   margin-top: 28px;
 }
