@@ -12,6 +12,11 @@ const CAREER = [
 
 const SKILLS = [
   {
+    label: "業務分析・提案",
+    items: ["ヒアリング", "業務の洗い出し", "改善提案", "要件定義", "PoC"],
+    works: ["case-management", "pdf-check", "double-check", "auto-register"],
+  },
+  {
     label: "フロントエンド",
     items: ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "jQuery", "SCSS"],
     works: ["ai-job-dashboard", "techscope-ai", "double-check", "crm-tools", "medical-site", "pharma-lp"],
@@ -105,7 +110,7 @@ export function AboutSection() {
       </Reveal>
 
       <Reveal>
-        <h3 className="about__label">使える技術</h3>
+        <h3 className="about__label">できることと使える技術</h3>
         <dl className="skills">
           {SKILLS.map((group) => (
             <div key={group.label}>
